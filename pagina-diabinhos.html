@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oferta Especial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap">
+<style>
+:root{--bg1:#2b0308;--bg2:#8a0f1c;--red:#e0121f;--red2:#ff5a3c;--ink:#fff;--soft:#ffd9d4;--gold:#ffd34d;--line:rgba(255,130,120,.5);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#140103;--bg2:#52060f}}
+:root[data-theme="dark"]{--bg1:#140103;--bg2:#52060f}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--ink);background:var(--bg1);background-image:radial-gradient(120% 55% at 50% 0%,var(--bg2),var(--bg1) 72%);font-family:'Baloo 2','Nunito','Trebuchet MS',system-ui,sans-serif;overflow-x:hidden}
+.sparks{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sparks i{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#ff9a3d;box-shadow:0 0 8px #ff5a1f;opacity:0;animation:rise var(--d) linear var(--w) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-110vh);opacity:0}}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:18px 18px 36px}
+.devils{display:flex;justify-content:center;align-items:flex-end;gap:2px;perspective:700px;margin-top:4px}
+.dv{display:block;filter:drop-shadow(0 14px 8px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out var(--dl,0s) infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotateY(-18deg) rotateZ(-2deg)}50%{transform:translateY(-12px) rotateY(18deg) rotateZ(2deg)}}
+h1{margin:6px 0 4px;text-align:center;font-weight:800;font-size:clamp(28px,8.2vw,38px);line-height:1.05;text-shadow:0 4px 0 #7a0510,0 0 26px rgba(255,60,50,.65)}
+.sub{margin:0;text-align:center;color:var(--soft);font-size:17px}
+.chip{display:block;width:max-content;margin:16px auto 0;padding:5px 14px;border-radius:99px;background:var(--gold);color:#5a0710;font-weight:800;font-size:14px;letter-spacing:.4px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{transform:scale(1.06)}}
+.vsl{position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:14px auto 0;border-radius:26px;overflow:hidden;background:linear-gradient(170deg,#3a050c,#0d0102);border:3px solid var(--red2);box-shadow:0 0 0 7px rgba(255,60,50,.18),0 22px 50px rgba(0,0,0,.55),0 0 44px rgba(255,59,48,.4)}
+.vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.play{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ff6a4d,#e0121f);box-shadow:0 6px 0 #8f0813,0 0 30px rgba(255,59,48,.7);font-size:34px;padding-left:6px}
+.ph b{font-size:22px}.ph span{color:var(--soft);font-size:15px}
+h2{margin:30px 0 14px;text-align:center;font-size:28px;font-weight:800;text-shadow:0 3px 0 #7a0510}
+.plans{display:grid;gap:22px}
+.plan{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:14px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:2px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.plan.hot{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,211,77,.18),0 10px 28px rgba(0,0,0,.4)}
+.tag{position:absolute;top:-13px;right:18px;background:var(--gold);color:#5a0710;font-weight:800;font-size:12px;padding:2px 12px;border-radius:99px}
+.plan .ic{grid-row:1/3}
+.nm{font-weight:800;font-size:20px;line-height:1.1}.ds{color:var(--soft);font-size:14px;line-height:1.1}
+.pr{grid-row:1/3;grid-column:3;text-align:right;font-weight:800;font-size:28px;color:var(--gold);line-height:1}
+.pr s{display:block;color:var(--soft);font-size:14px;font-weight:500;opacity:.8}
+.buy{grid-column:1/-1;display:block;margin-top:10px;padding:13px 16px;text-align:center;text-decoration:none;color:#fff;font-weight:800;font-size:19px;letter-spacing:.6px;border-radius:16px;background:linear-gradient(#ff6a4d,#e0121f);box-shadow:0 6px 0 #8f0813,0 12px 24px rgba(224,18,31,.5);animation:pulse 1.9s ease-in-out infinite}
+.buy:active{transform:translateY(4px);box-shadow:0 2px 0 #8f0813}
+@keyframes pulse{50%{transform:scale(1.025)}}
+footer{margin-top:30px;text-align:center;color:var(--soft);font-size:13px;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="bodyG" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#ff7a66"/><stop offset=".45" stop-color="#e0121f"/><stop offset="1" stop-color="#7d0612"/></radialGradient>
+<linearGradient id="hornG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9bf"/><stop offset="1" stop-color="#c8101c"/></linearGradient>
+<g id="devil">
+<path d="M92 108C118 104 122 80 108 70" stroke="#b50f1c" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M101 70L111 59L116 74Z" fill="#b50f1c"/>
+<path d="M34 42C24 24 28 10 40 5C42 18 50 26 55 35Z" fill="url(#hornG)"/>
+<path d="M86 42C96 24 92 10 80 5C78 18 70 26 65 35Z" fill="url(#hornG)"/>
+<ellipse cx="44" cy="126" rx="14" ry="8" fill="#a30d19"/><ellipse cx="76" cy="126" rx="14" ry="8" fill="#a30d19"/>
+<ellipse cx="14" cy="90" rx="9" ry="13" transform="rotate(22 14 90)" fill="#c4121f"/><ellipse cx="106" cy="90" rx="9" ry="13" transform="rotate(-22 106 90)" fill="#c4121f"/>
+<ellipse cx="60" cy="80" rx="46" ry="48" fill="url(#bodyG)"/>
+<ellipse cx="60" cy="104" rx="26" ry="20" fill="#ff9a82" opacity=".22"/>
+<ellipse cx="40" cy="52" rx="17" ry="9" fill="#fff" opacity=".35" transform="rotate(-30 40 52)"/>
+<ellipse cx="44" cy="76" rx="11" ry="14" fill="#fff"/><ellipse cx="76" cy="76" rx="11" ry="14" fill="#fff"/>
+<ellipse cx="46" cy="79" rx="6" ry="8.5" fill="#2a0408"/><ellipse cx="74" cy="79" rx="6" ry="8.5" fill="#2a0408"/>
+<circle cx="48.5" cy="75" r="2.6" fill="#fff"/><circle cx="76.5" cy="75" r="2.6" fill="#fff"/>
+<path d="M33 60L53 66M87 60L67 66" stroke="#5a0710" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="29" cy="97" rx="8" ry="5" fill="#ff9a8c" opacity=".6"/><ellipse cx="91" cy="97" rx="8" ry="5" fill="#ff9a8c" opacity=".6"/>
+<path d="M44 100Q60 106 76 100Q60 120 44 100Z" fill="#4a0510"/>
+<path d="M50 101.5L54 109L58 103Z" fill="#fff"/><path d="M70 101.5L66 109L62 103Z" fill="#fff"/>
+</g></defs></svg>
+
+<div class="sparks" id="sparks"></div>
+<main>
+  <div class="devils">
+    <svg class="dv" style="--dl:-1.1s" width="100" viewBox="0 0 120 140"><use href="#devil"/></svg>
+    <svg class="dv" width="156" viewBox="0 0 120 140"><use href="#devil"/></svg>
+    <svg class="dv" style="--dl:-2.2s" width="100" viewBox="0 0 120 140"><use href="#devil"/></svg>
+  </div>
+  <h1>Assista ao vídeo antes de escolher o seu plano</h1>
+  <p class="sub">É rapidinho e vale a pena. 😈<br><b>🔞 Só para maiores de 18 anos</b></p>
+
+  <span class="chip">▶ ASSISTA ATÉ O FINAL</span>
+  <div class="vsl" id="vsl">
+    <div class="ph">
+      <svg class="dv" width="96" viewBox="0 0 120 140"><use href="#devil"/></svg>
+      <div class="play">▶</div>
+      <b>Seu vídeo (VSL) entra aqui</b>
+      <span>Formato vertical 9:16</span>
+    </div>
+  </div>
+
+  <h2>Escolha o seu plano</h2>
+  <div class="plans" id="plans"></div>
+  <footer>🔞 Conteúdo exclusivo para maiores de 18 anos.<br>© Sua marca · Todos os direitos reservados</footer>
+</main>
+
+<script>
+// ====== EDITE AQUI ======
+var CONFIG = {
+  VIDEO_URL: "", // link direto do vídeo .mp4 (vertical 9:16)
+  PLANS: [
+    {name:"1 SEMANA 🟢",                   price:"R$ 5,99",  link:"#"},
+    {name:"VITALÍCIO + PACK BÔNUS 👀",     price:"R$ 9,99",  link:"#"},
+    {name:"EXTREMO + 28 VIPs SECRETOS 🔞", price:"R$ 17,99", link:"#", hot:true}
+  ]
+};
+// ========================
+(function(){
+  var box=document.getElementById("plans");
+  box.innerHTML=CONFIG.PLANS.map(function(p){
+    return '<div class="plan'+(p.hot?' hot':'')+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+
+      '<svg class="dv ic" width="54" viewBox="0 0 120 140" style="animation-duration:4s"><use href="#devil"/></svg>'+
+      '<div class="nm">'+p.name+'</div>'+(p.desc?'<div class="ds">'+p.desc+'</div>':'')+
+      '<div class="pr">'+(p.old?'<s>'+p.old+'</s>':'')+p.price+'</div>'+
+      '<a class="buy" href="'+p.link+'">COMPRAR AGORA</a></div>';
+  }).join("");
+  if(CONFIG.VIDEO_URL){
+    var v=document.createElement("video");
+    v.src=CONFIG.VIDEO_URL; v.controls=true; v.playsInline=true; v.preload="metadata";
+    var vs=document.getElementById("vsl"); vs.innerHTML=""; vs.appendChild(v);
+  }
+  var sp=document.getElementById("sparks"),h="";
+  for(var i=0;i<16;i++){
+    h+='<i style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(3+Math.random()*5).toFixed(1)+'px;--d:'+(6+Math.random()*7).toFixed(1)+'s;--w:-'+(Math.random()*8).toFixed(1)+'s;--dx:'+(Math.random()*80-40).toFixed(0)+'px"></i>';
+  }
+  sp.innerHTML=h;
+})();
+</script>
+</body>
+</html>
